@@ -97,17 +97,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="about" ref="sectionRef" class="bg-paper text-ink">
+  <section id="about" ref="sectionRef" aria-labelledby="about-heading" class="bg-paper text-ink">
     <div class="mx-auto max-w-6xl px-5 pt-16 pb-16 sm:px-8 sm:py-24">
       <!-- Editorial Section Lead across full measure -->
       <div class="about-lead grid grid-cols-1 gap-4 border-b border-rule-light pb-6 sm:pb-10 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
-          <p class="about-lead-item inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-copper-dark sm:text-[11px]">
+          <p class="about-lead-item inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-copper-dark">
             <span class="about-eyebrow-rule h-px w-4 bg-copper-dark sm:w-5" aria-hidden="true" />
             <span>{{ cafe.about.eyebrow }}</span>
           </p>
 
           <h2
+            id="about-heading"
             class="about-lead-item mt-3 font-display text-[1.9rem] font-medium leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.65rem]"
           >
             {{ cafe.about.heading }}
@@ -125,8 +126,11 @@ onUnmounted(() => {
                 <img
                   :src="cafe.about.image"
                   :alt="cafe.about.imageAlt"
-                  class="about-photo-img photo-grade aspect-[3/4] w-full object-cover object-center will-change-transform"
+                  width="864"
+                  height="1152"
                   loading="lazy"
+                  decoding="async"
+                  class="about-photo-img photo-grade aspect-[3/4] w-full object-cover object-center will-change-transform"
                 >
               </div>
             </div>
@@ -138,7 +142,7 @@ onUnmounted(() => {
               :key="highlight.label"
               class="about-spec-item py-3 sm:py-4"
             >
-              <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-copper-dark sm:text-[10px]">
+              <dt class="text-[11px] font-semibold uppercase tracking-[0.14em] text-copper-dark">
                 {{ highlight.label }}
               </dt>
               <dd class="mt-1 text-[13px] font-semibold leading-snug text-ink sm:text-sm">
@@ -149,7 +153,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Editorial Story Copy offset with clean copper rule -->
-        <div class="about-copy-wrap space-y-4 border-l-2 border-copper-dark pl-4 text-[14.5px] leading-[1.68] text-ink-muted sm:space-y-5 sm:pl-6 sm:text-base lg:col-span-5 lg:pt-2">
+        <div class="about-copy-wrap space-y-4 border-l-2 border-copper-dark pl-4 text-[15px] leading-[1.68] text-ink-muted sm:space-y-5 sm:pl-6 sm:text-base lg:col-span-5 lg:pt-2">
           <p v-for="paragraph in cafe.about.paragraphs" :key="paragraph" class="about-copy-para">
             {{ paragraph }}
           </p>

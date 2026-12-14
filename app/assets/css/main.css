@@ -15,15 +15,14 @@
   --color-ink: #14100e;
   --color-ink-muted: #4c433c;
   --color-copper: #d1945a;
-  --color-copper-dark: #8f5322;
+  --color-copper-dark: #80481a;
   --color-rule-dark: rgba(246, 241, 231, 0.16);
   --color-rule-light: rgba(20, 16, 14, 0.16);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.5rem;
     background-color: var(--color-roast);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -31,14 +30,35 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   ::selection {
-    background-color: rgba(200, 138, 83, 0.3);
+    background-color: rgba(209, 148, 90, 0.3);
     color: var(--color-ink);
   }
 }
@@ -50,4 +70,15 @@
 
 .photo-grade {
   filter: contrast(1.05) saturate(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

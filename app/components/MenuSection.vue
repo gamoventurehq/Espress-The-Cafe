@@ -8,6 +8,7 @@ type FilterId = 'all' | MenuCategory['id']
 
 const sectionRef = ref<HTMLElement | null>(null)
 const listWrapRef = ref<HTMLElement | null>(null)
+const tabRefs = ref<HTMLButtonElement[]>([])
 const activeFilter = ref<FilterId>('all')
 
 const filters: { id: FilterId; label: string }[] = [
@@ -50,6 +51,28 @@ function selectFilter(id: FilterId) {
     }
     ScrollTrigger.refresh()
   })
+}
+
+function handleTabKeydown(event: KeyboardEvent, index: number) {
+  let nextIndex: number | null = null
+  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+    nextIndex = (index + 1) % filters.length
+  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+    nextIndex = (index - 1 + filters.length) % filters.length
+  } else if (event.key === 'Home') {
+    nextIndex = 0
+  } else if (event.key === 'End') {
+    nextIndex = filters.length - 1
+  }
+
+  if (nextIndex !== null) {
+    event.preventDefault()
+    const target = filters[nextIndex]
+    if (target) {
+      selectFilter(target.id)
+      tabRefs.value[nextIndex]?.focus()
+    }
+  }
 }
 
 let ctx: gsap.Context | null = null
@@ -120,16 +143,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="menu" ref="sectionRef" class="border-y border-rule-dark bg-roast py-14 text-ivory sm:py-24">
+  <section id="menu" ref="sectionRef" aria-labelledby="menu-heading" class="border-y border-rule-dark bg-roast py-14 text-ivory sm:py-24">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
       <!-- Header & Segmented Category Filter Bar -->
       <div class="menu-header flex flex-col gap-5 border-b border-rule-dark pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-8">
         <div>
-          <p class="menu-header-item inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-copper sm:text-[11px]">
+          <p class="menu-header-item inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-copper">
             <span class="h-px w-4 bg-copper sm:w-5" aria-hidden="true" />
             <span>{{ cafe.menu.eyebrow }}</span>
           </p>
           <h2
+            id="menu-heading"
             class="menu-header-item mt-2.5 font-display text-[1.9rem] font-medium leading-[1.08] tracking-[-0.02em] text-ivory sm:text-[2.65rem]"
           >
             {{ cafe.menu.heading }}
@@ -142,18 +166,23 @@ onUnmounted(() => {
           class="menu-header-item grid grid-cols-2 gap-px bg-ivory/20 p-px sm:flex sm:flex-nowrap"
         >
           <button
-            v-for="filter in filters"
+            v-for="(filter, idx) in filters"
+            :id="`menu-tab-${filter.id}`"
             :key="filter.id"
+            ref="tabRefs"
             type="button"
             role="tab"
             :aria-selected="activeFilter === filter.id"
-            class="cursor-pointer px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] transition-[background-color,color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:px-4 sm:py-2.5 sm:text-[11px]"
+            aria-controls="menu-panel"
+            :tabindex="activeFilter === filter.id ? 0 : -1"
+            class="flex min-h-11 cursor-pointer items-center justify-center px-3.5 text-center text-[11px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,transform] duration-200 active:scale-[0.98] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:px-4"
             :class="
               activeFilter === filter.id
                 ? 'bg-copper text-roast'
                 : 'bg-roast-elevated text-sand hover:bg-roast-soft hover:text-ivory'
             "
             @click="selectFilter(filter.id)"
+            @keydown="handleTabKeydown($event, idx)"
           >
             {{ filter.label }}
           </button>
@@ -161,7 +190,13 @@ onUnmounted(() => {
       </div>
 
       <!-- Ledger Categories: Left Category Column on Desktop, Crisp Dotted-Leader Rows -->
-      <div ref="listWrapRef" class="mt-8 space-y-11 sm:mt-12 sm:space-y-14">
+      <div
+        id="menu-panel"
+        ref="listWrapRef"
+        role="tabpanel"
+        :aria-labelledby="`menu-tab-${activeFilter}`"
+        class="mt-8 space-y-11 sm:mt-12 sm:space-y-14"
+      >
         <div
           v-for="(category, idx) in visibleCategories"
           :key="category.id"
@@ -172,11 +207,11 @@ onUnmounted(() => {
               <h3 class="font-display text-[1.45rem] font-medium tracking-[-0.015em] text-ivory sm:text-[1.75rem]">
                 {{ category.label }}
               </h3>
-              <span class="text-[11px] font-semibold tabular-nums tracking-[0.18em] text-copper">
+              <span class="text-xs font-semibold tabular-nums tracking-[0.16em] text-copper" aria-hidden="true">
                 0{{ idx + 1 }}
               </span>
             </div>
-            <p class="mt-1 text-[13px] leading-snug text-sand sm:mt-2 sm:text-sm">
+            <p class="mt-1 text-[13.5px] leading-snug text-sand sm:mt-2 sm:text-sm">
               {{ category.subtitle }}
             </p>
           </div>
@@ -188,7 +223,7 @@ onUnmounted(() => {
               class="menu-row group border-b border-rule-dark py-3.5 transition-colors duration-200 hover:border-copper/45 sm:py-4"
             >
               <div class="flex items-baseline gap-2">
-                <h4 class="shrink-0 text-[14.5px] font-semibold tracking-[-0.005em] text-ivory transition-colors duration-200 group-hover:text-copper sm:text-[15px]">
+                <h4 class="shrink-0 text-[15px] font-semibold tracking-[-0.005em] text-ivory transition-colors duration-200 group-hover:text-copper">
                   {{ item.name }}
                 </h4>
                 <span
@@ -199,7 +234,7 @@ onUnmounted(() => {
                   {{ item.price }}
                 </span>
               </div>
-              <p class="mt-1 text-[13px] leading-[1.48] text-sand">
+              <p class="mt-1 text-[13.5px] leading-[1.5] text-sand">
                 {{ item.description }}
               </p>
             </li>
