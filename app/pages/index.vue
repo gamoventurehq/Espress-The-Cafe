@@ -14,6 +14,7 @@ onMounted(() => {
 <template>
   <div id="top">
     <HeroSection />
+    <RoastTicker />
     <AboutSection />
     <MenuSection />
     <VisitSection />

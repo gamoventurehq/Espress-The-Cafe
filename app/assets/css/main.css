@@ -22,7 +22,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 3.75rem;
     background-color: var(--color-roast);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -30,10 +30,17 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
@@ -43,7 +50,6 @@
     overflow-x: clip;
   }
 
-  h1,
   h2 {
     text-wrap: balance;
   }
@@ -69,10 +75,34 @@
 }
 
 .photo-grade {
-  filter: contrast(1.05) saturate(1.04);
+  filter: contrast(1.06) saturate(1.05);
+}
+
+@keyframes roast-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.roast-ticker-track {
+  animation: roast-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roast-ticker-track:hover {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .roast-ticker-track {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

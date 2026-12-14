@@ -15,30 +15,39 @@ onMounted(() => {
     const mm = gsap.matchMedia()
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.visit-head-item', {
-        opacity: 0,
-        y: 16,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.visit-head',
-          start: 'top 88%',
-          once: true,
-        },
-      })
+      // Never leave Visit stuck invisible if visitor jumps straight to #visit
+      const headEl = sectionRef.value?.querySelector<HTMLElement>('.visit-head')
+      if (headEl && headEl.getBoundingClientRect().top > window.innerHeight * 0.95) {
+        gsap.from('.visit-head-item', {
+          opacity: 0,
+          y: 16,
+          duration: 0.48,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: headEl,
+            start: 'top 95%',
+            once: true,
+          },
+        })
+      }
 
-      gsap.from('.visit-card', {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.visit-card',
-          start: 'top 90%',
-          once: true,
-        },
-      })
+      const cardEl = sectionRef.value?.querySelector<HTMLElement>('.visit-card')
+      if (cardEl && cardEl.getBoundingClientRect().top > window.innerHeight * 0.95) {
+        gsap.from(cardEl, {
+          opacity: 0,
+          y: 18,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: cardEl,
+            start: 'top 96%',
+            once: true,
+          },
+        })
+      }
     })
   }, sectionRef.value)
 })
