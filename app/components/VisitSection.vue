@@ -1,30 +1,76 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { cafe } from '~/data/cafe'
+
+const sectionRef = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | null = null
+
+onMounted(() => {
+  if (!sectionRef.value) return
+  gsap.registerPlugin(ScrollTrigger)
+
+  ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.visit-head-item', {
+        opacity: 0,
+        y: 16,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.visit-head',
+          start: 'top 88%',
+          once: true,
+        },
+      })
+
+      gsap.from('.visit-card', {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.visit-card',
+          start: 'top 90%',
+          once: true,
+        },
+      })
+    })
+  }, sectionRef.value)
+})
+
+onUnmounted(() => {
+  ctx?.revert()
+})
 </script>
 
 <template>
-  <section id="visit" class="bg-paper text-ink">
+  <section id="visit" ref="sectionRef" class="bg-paper text-ink">
     <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="visit-head flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-copper-dark sm:text-[11px]">
+          <p class="visit-head-item inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-copper-dark sm:text-[11px]">
             <span class="h-px w-4 bg-copper-dark sm:w-5" aria-hidden="true" />
             <span>{{ cafe.visit.eyebrow }}</span>
           </p>
           <h2
-            class="mt-2.5 font-display text-[1.9rem] font-medium leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.65rem]"
+            class="visit-head-item mt-2.5 font-display text-[1.9rem] font-medium leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.65rem]"
           >
             {{ cafe.visit.heading }}
           </h2>
         </div>
 
-        <p class="max-w-sm text-[13.5px] leading-relaxed text-ink-muted sm:text-right sm:text-sm">
+        <p class="visit-head-item max-w-sm text-[13.5px] leading-relaxed text-ink-muted sm:text-right sm:text-sm">
           {{ cafe.visit.note }}
         </p>
       </div>
 
       <!-- Structured 2-Panel Hospitality Directory Card -->
-      <div class="mt-7 grid grid-cols-1 border-2 border-ink bg-white md:mt-10 md:grid-cols-12">
+      <div class="visit-card mt-7 grid grid-cols-1 border-2 border-ink bg-white md:mt-10 md:grid-cols-12">
         <!-- Hours Panel -->
         <div class="border-b border-ink/20 bg-paper-tint/70 p-5 sm:p-8 md:col-span-5 md:border-r md:border-b-0">
           <h3 class="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper-dark">
@@ -64,10 +110,10 @@ import { cafe } from '~/data/cafe'
               :href="cafe.visit.directionsUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-5 inline-flex w-full items-center justify-between border border-ink bg-ink px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-200 hover:border-copper-dark hover:bg-copper-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-dark sm:w-auto sm:justify-center sm:gap-2"
+              class="group mt-5 inline-flex w-full items-center justify-between border border-ink bg-ink px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-[background-color,border-color,transform] duration-200 hover:border-copper-dark hover:bg-copper-dark active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-dark sm:w-auto sm:justify-center sm:gap-2"
             >
               <span>Open in Maps</span>
-              <span aria-hidden="true">&#8599;</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">&#8599;</span>
             </a>
           </div>
 

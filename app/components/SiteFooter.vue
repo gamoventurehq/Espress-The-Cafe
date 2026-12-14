@@ -19,7 +19,7 @@ const currentYear = new Date().getFullYear()
 
         <a
           href="#top"
-          class="shrink-0 border border-ivory/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory transition-colors duration-200 hover:border-copper hover:text-copper"
+          class="shrink-0 border border-ivory/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory transition-[border-color,color,transform] duration-200 hover:border-copper hover:text-copper active:scale-[0.97]"
         >
           Top &uarr;
         </a>
