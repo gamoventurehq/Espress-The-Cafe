@@ -10,17 +10,18 @@ function closeMenu() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-rule">
+  <header class="sticky top-0 z-40 border-t-2 border-t-copper border-b border-b-rule-dark bg-roast/95 backdrop-blur-md">
     <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 sm:h-20 sm:px-8">
       <a
         href="#top"
-        class="group inline-flex items-baseline gap-2.5 text-espresso focus:outline-none"
+        class="group inline-flex items-center gap-3 text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper"
         @click="closeMenu"
       >
-        <span class="font-serif text-2xl font-medium tracking-tight sm:text-[1.65rem]">
+        <span class="font-display text-[1.55rem] font-semibold tracking-[-0.02em] text-ivory sm:text-[1.75rem]">
           {{ cafe.name }}
         </span>
-        <span class="text-[11px] uppercase tracking-[0.18em] text-stone">
+        <span class="h-3.5 w-px bg-ivory/25" aria-hidden="true" />
+        <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-sand">
           {{ cafe.subtitle }}
         </span>
       </a>
@@ -30,7 +31,7 @@ function closeMenu() {
           v-for="item in cafe.nav"
           :key="item.href"
           :href="item.href"
-          class="text-sm text-stone transition-colors duration-200 hover:text-espresso"
+          class="text-xs font-medium uppercase tracking-[0.18em] text-sand transition-colors duration-200 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper"
         >
           {{ item.label }}
         </a>
@@ -38,7 +39,7 @@ function closeMenu() {
 
       <button
         type="button"
-        class="inline-flex items-center text-xs uppercase tracking-[0.16em] text-espresso sm:hidden"
+        class="inline-flex cursor-pointer items-center border border-ivory/25 bg-roast-elevated px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-ivory transition-colors duration-200 hover:border-copper hover:text-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:hidden"
         :aria-expanded="mobileOpen"
         aria-controls="mobile-navigation"
         @click="mobileOpen = !mobileOpen"
@@ -51,13 +52,13 @@ function closeMenu() {
       v-if="mobileOpen"
       id="mobile-navigation"
       aria-label="Mobile"
-      class="border-t border-rule bg-cream px-6 py-5 sm:hidden"
+      class="border-t border-rule-dark bg-roast-elevated px-6 py-5 sm:hidden"
     >
-      <ul class="flex flex-col gap-4">
+      <ul class="flex flex-col divide-y divide-rule-dark">
         <li v-for="item in cafe.nav" :key="item.href">
           <a
             :href="item.href"
-            class="block text-base text-espresso transition-colors hover:text-crema"
+            class="block py-3 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-colors hover:text-copper"
             @click="closeMenu"
           >
             {{ item.label }}

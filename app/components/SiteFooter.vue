@@ -5,26 +5,26 @@ const currentYear = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="border-t border-rule bg-cream">
+  <footer class="border-t-2 border-copper bg-roast text-sand">
     <div
-      class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-sm text-stone sm:flex-row sm:items-center sm:justify-between sm:px-8"
+      class="mx-auto flex max-w-5xl flex-col gap-5 px-6 py-10 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8"
     >
       <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span class="font-serif text-lg text-espresso">
+        <span class="font-display text-lg font-semibold tracking-[-0.015em] text-ivory">
           {{ cafe.name }}
         </span>
-        <span class="text-xs text-stone">
+        <span class="text-xs text-sand">
           &copy; {{ currentYear }} {{ cafe.name }} &mdash; {{ cafe.subtitle }}
         </span>
       </div>
 
-      <div class="flex items-center gap-6 text-xs uppercase tracking-[0.15em]">
-        <span class="hidden sm:inline">
+      <div class="flex items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.18em]">
+        <span class="hidden text-sand sm:inline">
           {{ cafe.visit.addressLines[0] }}
         </span>
         <a
           href="#top"
-          class="text-espresso transition-colors hover:text-crema"
+          class="border border-ivory/25 px-3 py-1.5 text-ivory transition-colors duration-200 hover:border-copper hover:text-copper"
         >
           Back to top &uarr;
         </a>
