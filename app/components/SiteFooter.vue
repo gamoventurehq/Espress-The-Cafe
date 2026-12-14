@@ -21,13 +21,13 @@ const currentYear = new Date().getFullYear()
           href="#top"
           class="shrink-0 border border-ivory/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory transition-colors duration-200 hover:border-copper hover:text-copper"
         >
-          Back to top &uarr;
+          Top &uarr;
         </a>
       </div>
 
       <div class="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-sand">
         <span>
-          &copy; {{ currentYear }} {{ cafe.name }} &mdash; {{ cafe.subtitle }}
+          &copy; {{ currentYear }} {{ cafe.name }}, {{ cafe.subtitle }}
         </span>
         <span>
           {{ cafe.visit.addressLines[0] }} &middot; {{ cafe.visit.addressLines[2] }}

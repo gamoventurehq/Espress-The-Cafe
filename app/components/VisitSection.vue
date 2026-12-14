@@ -66,7 +66,7 @@ import { cafe } from '~/data/cafe'
               rel="noopener noreferrer"
               class="mt-5 inline-flex w-full items-center justify-between border border-ink bg-ink px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-200 hover:border-copper-dark hover:bg-copper-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-dark sm:w-auto sm:justify-center sm:gap-2"
             >
-              <span>Get Directions</span>
+              <span>Open in Maps</span>
               <span aria-hidden="true">&#8599;</span>
             </a>
           </div>

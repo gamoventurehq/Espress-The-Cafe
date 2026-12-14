@@ -49,7 +49,7 @@ import { cafe } from '~/data/cafe'
             </a>
 
             <span class="hidden text-xs font-medium tracking-[0.04em] text-sand sm:inline">
-              Open daily &middot; {{ cafe.visit.addressLines[0] }}
+              Open at 7 AM &middot; {{ cafe.visit.addressLines[0] }}
             </span>
           </div>
 

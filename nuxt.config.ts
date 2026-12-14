@@ -12,12 +12,12 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en',
       },
-      title: 'Espresso — The Cafe',
+      title: 'Espresso, The Cafe | SE Division Coffee Bar',
       meta: [
         {
           name: 'description',
           content:
-            'A quiet neighborhood cafe serving seasonal espresso, slow pour-over coffee, and freshly baked pastries every morning.',
+            'Espresso roasts washed Colombian coffee every Tuesday on SE Division and pulls 18g shots on a Linea PB. Sourdough croissants leave the oven at 6:30 AM.',
         },
         { name: 'theme-color', content: '#14100E' },
       ],
